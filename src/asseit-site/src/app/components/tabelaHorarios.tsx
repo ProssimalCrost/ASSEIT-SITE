@@ -1,237 +1,109 @@
+import { hidroginastica, natacao } from "../lib/horarios";
+
+/* Cada linha vira um "cartão" no celular e uma linha de tabela no desktop. */
+const tr =
+  "block md:table-row rounded-xl md:rounded-none border border-slate-200 md:border-0 bg-white md:bg-transparent md:odd:bg-slate-50/70 md:hover:bg-brand-50/60 transition-colors";
+const td =
+  "flex items-center justify-between gap-4 px-4 py-2 md:table-cell md:py-3 border-b border-slate-100 last:border-b-0 md:border-0 before:content-[attr(data-label)] before:text-xs before:font-bold before:uppercase before:tracking-wide before:text-slate-400 md:before:content-none";
+const th = "px-4 py-3.5 text-left text-xs font-bold uppercase tracking-wider";
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function Nivel({ children }: { children: string }) {
+  const kids = children.toUpperCase().startsWith("KIDS");
+  const n2 = children.endsWith("2");
+  const color = kids
+    ? "bg-yellow-100 text-yellow-800"
+    : n2
+      ? "bg-violet-100 text-violet-800"
+      : "bg-brand-100 text-brand-800";
+  return (
+    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${color}`}>
+      {children}
+    </span>
+  );
+}
+
 export default function TabelaHorarios() {
   return (
-    <main className="mt-6 space-y-10">
+    <div className="space-y-10 text-left">
       {/* ========================= NATAÇÃO ========================= */}
-      <div className="bg-blue-100 overflow-x-auto rounded-2xl border border-slate-300  shadow-sm">
-        <table className="w-full min-w-[850px] border-collapse text-slate-800">
-          <thead className="bg-slate-100 text-slate-900">
-            <tr>
-              <th className="p-3 text-left font-semibold">Faixa etária</th>
-              <th className="p-3 text-left font-semibold">Nível</th>
-              <th className="p-3 text-left font-semibold">Horário</th>
-              <th className="p-3 text-left font-semibold">Turma</th>
-              <th className="p-3 text-left font-semibold">Dias</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {/* 04 e 05 anos */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">04 e 05 anos</td>
-              <td className="p-3">KIDS 1</td>
-              <td className="p-3">09:00 às 09:40</td>
-              <td className="p-3">1</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">04 e 05 anos</td>
-              <td className="p-3">KIDS 1</td>
-              <td className="p-3">09:50 às 10:30</td>
-              <td className="p-3">2</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">04 e 05 anos</td>
-              <td className="p-3">KIDS 1</td>
-              <td className="p-3">14:50 às 15:30</td>
-              <td className="p-3">3</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-
-            {/* 06 e 07 anos Nível 1 */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">06 e 07 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">09:00 às 09:45</td>
-              <td className="p-3">18</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">06 e 07 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">09:50 às 10:35</td>
-              <td className="p-3">5</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">06 e 07 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">14:00 às 14:45</td>
-              <td className="p-3">6</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">06 e 07 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">14:50 às 15:35</td>
-              <td className="p-3">8</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-
-            {/* 06 e 07 anos Nível 2 */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">06 e 07 anos</td>
-              <td className="p-3">Nível 2</td>
-              <td className="p-3">09:50 às 10:35</td>
-              <td className="p-3">7</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-
-            {/* 08 a 10 anos Nível 1 */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">08 a 10 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">09:00 às 09:45</td>
-              <td className="p-3">11</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">08 a 10 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">14:00 às 14:45</td>
-              <td className="p-3">13</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">08 a 10 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">14:50 às 15:35</td>
-              <td className="p-3">19</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">08 a 10 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">16:00 às 16:45</td>
-              <td className="p-3">10</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-
-            {/* 08 a 10 anos Nível 2 */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">08 a 10 anos</td>
-              <td className="p-3">Nível 2</td>
-              <td className="p-3">09:00 às 09:45</td>
-              <td className="p-3">12</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">08 a 10 anos</td>
-              <td className="p-3">Nível 2</td>
-              <td className="p-3">16:00 às 16:45</td>
-              <td className="p-3">4</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-
-            {/* 11 anos */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">07:00 às 07:45</td>
-              <td className="p-3">22</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">07:50 às 08:35</td>
-              <td className="p-3">23</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">09:00 às 09:45</td>
-              <td className="p-3">9</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">14:00 às 14:45</td>
-              <td className="p-3">15</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 1</td>
-              <td className="p-3">14:50 às 15:35</td>
-              <td className="p-3">6</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-
-            {/* 11 anos Nível 2 */}
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 2</td>
-              <td className="p-3">07:00 às 07:45</td>
-              <td className="p-3">21</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 2</td>
-              <td className="p-3">14:50 às 15:35</td>
-              <td className="p-3">16</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-            <tr className="odd:bg-slate-50">
-              <td className="p-3">11 anos</td>
-              <td className="p-3">Nível 2</td>
-              <td className="p-3">16:50 às 17:35</td>
-              <td className="p-3">17</td>
-              <td className="p-3">quarta e sexta</td>
-            </tr>
-          </tbody>
-        </table>
+      <div>
+        <h4 className="mb-3 flex items-center gap-2 text-lg font-bold text-navy-900">
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-500" aria-hidden /> Natação
+        </h4>
+        <div className="overflow-hidden rounded-2xl md:bg-white md:shadow-soft md:ring-1 md:ring-slate-200">
+          <table className="block w-full text-sm text-slate-700 md:table">
+            <thead className="hidden bg-navy-900 text-white md:table-header-group">
+              <tr>
+                <th className={th}>Faixa etária</th>
+                <th className={th}>Nível</th>
+                <th className={th}>Horário</th>
+                <th className={th}>Turma</th>
+                <th className={th}>Dias</th>
+              </tr>
+            </thead>
+            <tbody className="block space-y-3 md:table-row-group md:space-y-0">
+              {natacao.map((t, i) => (
+                <tr key={i} className={tr}>
+                  <td data-label="Faixa etária" className={`${td} font-semibold text-navy-900`}>
+                    {t.faixa}
+                  </td>
+                  <td data-label="Nível" className={td}>
+                    <Nivel>{t.nivel}</Nivel>
+                  </td>
+                  <td data-label="Horário" className={td}>
+                    {t.horario}
+                  </td>
+                  <td data-label="Turma" className={td}>
+                    {t.turma}
+                  </td>
+                  <td data-label="Dias" className={td}>
+                    {cap(t.dias)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* ========================= HIDROGINÁSTICA ========================= */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-300 bg-white shadow-sm">
-        <table className="w-full min-w-[700px] border-collapse text-slate-800">
-          <thead className="bg-violet-100 text-slate-900">
-            <tr>
-              <th className="p-3 text-left font-semibold">Turma</th>
-              <th className="p-3 text-left font-semibold">Horário</th>
-              <th className="p-3 text-left font-semibold">Código</th>
-              <th className="p-3 text-left font-semibold">Dias</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr className="odd:bg-violet-50">
-              <td className="p-3">Hidroginástica 4x</td>
-              <td className="p-3">07:00 às 07:45</td>
-              <td className="p-3">25</td>
-              <td className="p-3">terça a sexta</td>
-            </tr>
-            <tr className="odd:bg-violet-50">
-              <td className="p-3">Hidroginástica 4x</td>
-              <td className="p-3">07:50 às 08:35</td>
-              <td className="p-3">26</td>
-              <td className="p-3">terça a sexta</td>
-            </tr>
-            <tr className="odd:bg-violet-50">
-              <td className="p-3">Hidroginástica 4x</td>
-              <td className="p-3">16:00 às 16:45</td>
-              <td className="p-3">28</td>
-              <td className="p-3">terça a sexta</td>
-            </tr>
-            <tr className="odd:bg-violet-50">
-              <td className="p-3">Hidroginástica 2x</td>
-              <td className="p-3">07:00 às 07:45</td>
-              <td className="p-3">29</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-            <tr className="odd:bg-violet-50">
-              <td className="p-3">Hidroginástica 2x</td>
-              <td className="p-3">07:50 às 08:35</td>
-              <td className="p-3">30</td>
-              <td className="p-3">terça e quinta</td>
-            </tr>
-          </tbody>
-        </table>
+      <div>
+        <h4 className="mb-3 flex items-center gap-2 text-lg font-bold text-navy-900">
+          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" aria-hidden /> Hidroginástica
+        </h4>
+        <div className="overflow-hidden rounded-2xl md:bg-white md:shadow-soft md:ring-1 md:ring-slate-200">
+          <table className="block w-full text-sm text-slate-700 md:table">
+            <thead className="hidden bg-navy-900 text-white md:table-header-group">
+              <tr>
+                <th className={th}>Turma</th>
+                <th className={th}>Horário</th>
+                <th className={th}>Código</th>
+                <th className={th}>Dias</th>
+              </tr>
+            </thead>
+            <tbody className="block space-y-3 md:table-row-group md:space-y-0">
+              {hidroginastica.map((t, i) => (
+                <tr key={i} className={tr}>
+                  <td data-label="Turma" className={`${td} font-semibold text-navy-900`}>
+                    {t.turma}
+                  </td>
+                  <td data-label="Horário" className={td}>
+                    {t.horario}
+                  </td>
+                  <td data-label="Código" className={td}>
+                    {t.codigo}
+                  </td>
+                  <td data-label="Dias" className={td}>
+                    {cap(t.dias)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }
