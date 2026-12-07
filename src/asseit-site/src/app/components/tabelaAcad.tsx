@@ -1,4 +1,4 @@
-import { Clock, Percent } from "lucide-react";
+import { Clock } from "lucide-react";
 
 const planos = [
   { plano: "Mensal", associados: ["R$ 127,00", "R$ 135,00"], nao: ["R$ 142,00", "R$ 152,00"] },
@@ -86,9 +86,6 @@ export default function HorarioAcad() {
         </p>
         <p className="mt-2 text-slate-700">Segunda à Sexta: 06h às 12h | 14h às 21h</p>
         <p className="text-slate-700">Sábado: 08h às 11h</p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-yellow-100 px-4 py-1.5 font-semibold text-yellow-900">
-          <Percent size={16} aria-hidden /> Plano Família: 6% de desconto
-        </p>
       </div>
     </div>
   );
