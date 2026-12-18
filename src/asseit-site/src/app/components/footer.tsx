@@ -92,7 +92,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:px-6">
           <p>© {new Date().getFullYear()} Associação das Empresas Industriais de Timóteo</p>
-          <p className="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-4 py-1.5 ring-1 ring-yellow-400/30">
+          <p className="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-8 py-3 ring-1 ring-yellow-400/30">
             Desenvolvido por{" "}
             <a
               href="https://theylon.netlify.app/"
